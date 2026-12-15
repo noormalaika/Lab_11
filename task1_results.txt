@@ -1,0 +1,104 @@
+
+LAB 11: DEPLOYMENT & LLM-ASSISTED WORKFLOW
+CS-402L: Data Science Lab
+
+1. LLM PROMPT
+I have a pandas DataFrame named df with columns age,
+balance (in euros), and y (yes/no). Give simple pandas
+code to count missing values in these columns and count
+zero balances. Should I remove zero balances? Explain
+your cleaning advice in two sentences.
+
+2. LLM SUGGESTION
+Use isna().sum() to count missing values and
+(df["balance"] == 0).sum() to count zero balances.
+Zero balances should not be removed automatically
+because they can represent valid customer accounts.
+
+3. DATASET AND VERIFICATION
+Dataset rows: 4521
+
+Missing values:
+age        0
+balance    0
+y          0
+
+Zero balances: 357
+
+Independent missing balance check:
+0
+
+Independent zero balance check:
+357
+
+Rows after cleaning: 4521
+
+Cleaning decision:
+The independent checks were used to verify the LLM's
+suggestion. Zero balances were retained because zero
+can be a valid account balance. Only rows missing
+required values were removed.
+
+4. TRAINING OUTPUT
+Dataset rows: 4521
+Missing values:
+ age        0
+balance    0
+y          0
+dtype: int64
+Zero balances: 357
+Missing balance (check): 0
+Zero balances (check): 357
+Rows after cleaning: 4521
+Training: 3616 Testing: 905
+Test accuracy: 0.885
+Model saved: logistic_model.joblib
+
+
+5. STREAMLIT TEST RESULTS
+
+Test Case 1
+Age: 35
+Balance: 1000
+Prediction: No
+Subscription probability: 10.62%
+
+Test Case 2
+Age: 50
+Balance: 0
+Prediction: No
+Subscription probability: 12.32%
+
+Saved model:
+logistic_model.joblib
+
+Model loading verification:
+The saved pipeline was loaded again using joblib.load().
+The model successfully generated predictions without
+retraining.
+
+6. REFLECTION QUESTIONS
+
+Q1. Why do we save the fitted pipeline instead of only
+the logistic regression classifier?
+
+We save the complete pipeline because it contains both
+the fitted StandardScaler and Logistic Regression model.
+This ensures new customer inputs receive the same
+scaling before prediction.
+
+Q2. What does the subscription probability in the
+Streamlit app represent?
+
+It represents the model's estimated probability that
+the customer will subscribe to a term deposit (class 1).
+It is an estimate, not a guarantee.
+
+Q3. How did you verify the LLM's suggestion, and why
+should zero balances not be removed automatically?
+
+I compared the LLM's missing-value and zero-balance
+counts with independent checks using count() and
+DataFrame filtering. Zero balances should be retained
+because they can be genuine customer account values.
+
